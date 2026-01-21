@@ -1,0 +1,229 @@
+﻿@model IEnumerable<OgrenciSistemi.Models.CalismaSuresi>
+@using OgrenciSistemi.Models
+
+@{
+    ViewData["Title"] = "Çalışma Sürelerim";
+
+    var dersler = ViewBag.Dersler as List<Ders>;
+    int? aktifDersId = ViewBag.AktifDersId as int?;
+    DateTime? aktifBaslangic = ViewBag.AktifBaslangic as DateTime?;
+    bool aktifVar = aktifDersId.HasValue;
+}
+
+<style>
+    /* === GENEL ALAN === */
+    .focus-wrapper {
+        min-height: calc(100vh - 160px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .focus-shell {
+        max-width: 1000px;
+        width: 100%;
+        background: linear-gradient(135deg,#6366f1,#38bdf8);
+        border-radius: 28px;
+        padding: 2px;
+        box-shadow: 0 30px 70px rgba(0,0,0,.25);
+    }
+
+    .focus-card {
+        background: #ffffff;
+        border-radius: 26px;
+        padding: 36px;
+    }
+
+    /* === BAŞLIK === */
+    .focus-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .focus-subtitle {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    /* === TIMER === */
+    .focus-timer {
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #4f46e5;
+    }
+
+    /* === BUTTON === */
+    .btn-focus {
+        background: linear-gradient(135deg,#6366f1,#3b82f6); /* mor → mavi */
+        border: none;
+        border-radius: 16px;
+        padding: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        width: 100%;
+        box-shadow: 0 16px 36px rgba(99,102,241,.45);
+        transition: all .25s ease;
+    }
+
+        .btn-focus:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(59,130,246,.55);
+        }
+
+        
+
+    .btn-stop {
+        background: linear-gradient(135deg,#ef4444,#dc2626);
+        border: none;
+        border-radius: 16px;
+        padding: 14px 30px;
+        font-weight: 700;
+        color: #fff;
+        box-shadow: 0 14px 30px rgba(239,68,68,.4);
+    }
+
+    /* === SAĞ TARAF === */
+    .info-box {
+        background: #f8fafc;
+        border-radius: 18px;
+        padding: 20px;
+        margin-bottom: 16px;
+    }
+
+        .info-box h6 {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 0;
+        }
+
+    .check li {
+        font-size: 14px;
+        color: #475569;
+        margin-bottom: 6px;
+    }
+</style>
+
+<div class="focus-wrapper">
+    <div class="focus-shell">
+        <div class="focus-card">
+            <div class="row">
+
+                <!-- SOL TARAF -->
+                <div class="col-md-7">
+
+                    <div class="mb-4">
+                        <div class="focus-title">
+                            @(aktifVar ? "Aktif Çalışma" : "Yeni Çalışma Başlat")
+                        </div>
+                        <div class="focus-subtitle">
+                            Odaklan, zamanı yönet, gelişimini takip et 🚀
+                        </div>
+                    </div>
+
+                    @if (!aktifVar)
+                    {
+                        <form asp-action="Baslat" method="post">
+                            <div class="form-group mb-3">
+                                <label><strong>Ders Seç</strong></label>
+                                <select name="dersId" class="form-control form-control-lg">
+                                    @foreach (var d in dersler)
+                                    {
+                                        <option value="@d.Id">@d.DersAdi</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-focus">
+                                <i class="fas fa-play mr-2"></i> Çalışmaya Başla
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        var aktifDers = dersler.FirstOrDefault(d => d.Id == aktifDersId.Value);
+
+                        <p><strong>Ders:</strong> @aktifDers?.DersAdi</p>
+                        <p class="text-muted">
+                            Başlangıç: @aktifBaslangic?.ToString("dd.MM.yyyy HH:mm:ss")
+                        </p>
+
+                        <div class="text-center my-4">
+                            <div class="text-muted">Geçen Süre</div>
+                            <div id="timer" class="focus-timer">00:00:00</div>
+                        </div>
+
+                        <form asp-action="Bitir" method="post" class="text-center">
+                            <button type="submit" class="btn-stop">
+                                <i class="fas fa-stop mr-2"></i> Çalışmayı Bitir
+                            </button>
+                        </form>
+                    }
+
+                </div>
+
+                <!-- SAĞ TARAF -->
+                <div class="col-md-5 mt-4 mt-md-0">
+
+                    <div class="info-box">
+                        <h6>Neden süre tutuyorsun?</h6>
+                        <p>
+                            Zamanını ölçerek hangi derse ne kadar odaklandığını
+                            net şekilde görebilirsin.
+                        </p>
+                    </div>
+
+                    <div class="info-box">
+                        <h6>Sana ne kazandırır?</h6>
+                        <ul class="list-unstyled check">
+                            <li>✔ Odaklanma süren artar</li>
+                            <li>✔ Günlük & haftalık hedef koyarsın</li>
+                            <li>✔ Öğretmeninle gelişimini paylaşırsın</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-box text-center">
+                        <strong>💡 Küçük Hatırlatma</strong>
+                        <p class="mt-1">
+                            İstikrar, motivasyondan daha güçlüdür.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (aktifVar && aktifBaslangic.HasValue)
+    {
+        <script>
+            (function () {
+                var start = new Date('@aktifBaslangic.Value.ToString("yyyy-MM-ddTHH:mm:ss")');
+
+                function pad(n) { return n.toString().padStart(2, '0'); }
+
+                function tick() {
+                    var diff = Math.floor((new Date() - start) / 1000);
+                    var h = Math.floor(diff / 3600);
+                    var m = Math.floor((diff % 3600) / 60);
+                    var s = diff % 60;
+                    document.getElementById("timer").innerText =
+                        pad(h) + ":" + pad(m) + ":" + pad(s);
+                }
+
+                tick();
+                setInterval(tick, 1000);
+            })();
+        </script>
+    }
+}

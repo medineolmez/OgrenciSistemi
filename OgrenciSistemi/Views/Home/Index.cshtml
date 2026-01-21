@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Hoş Geldiniz";
+}
+
+<style>
+    body {
+        background: #f1f5f9;
+    }
+
+    .welcome-wrapper {
+        min-height: calc(100vh - 120px);
+        display: flex;
+        justify-content: center; 
+        align-items: center; 
+        transform: translateY(-60px);
+    }
+
+    
+
+
+    .welcome-card {
+        background: #ffffff;
+        border-radius: 26px;
+        padding: 48px 40px;
+        max-width: 520px;
+        width: 100%;
+        box-shadow: 0 20px 45px rgba(0,0,0,.12);
+        text-align: center;
+    }
+
+    .welcome-title {
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 12px;
+    }
+
+    .welcome-text {
+        color: #64748b;
+        font-size: 15px;
+        margin-bottom: 36px;
+    }
+
+    .welcome-btn {
+        width: 100%;
+        padding: 12px;
+        font-weight: 600;
+        border-radius: 14px;
+        font-size: 16px;
+    }
+
+    .btn-login {
+        background: #4f46e5;
+        color: #fff;
+        margin-bottom: 14px;
+    }
+
+        .btn-login:hover {
+            background: #4338ca;
+            color: #fff;
+        }
+
+    .btn-register {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+        .btn-register:hover {
+            background: #cbd5f5;
+            color: #0f172a;
+        }
+
+    .welcome-footer {
+        margin-top: 32px;
+        font-size: 13px;
+        color: #94a3b8;
+    }
+</style>
+
+<div class="welcome-wrapper">
+
+    <div class="welcome-card">
+
+        <h1 class="welcome-title">Öğrenci Sistemine Hoş Geldiniz</h1>
+
+        <p class="welcome-text">
+            Öğrenci, öğretmen ve koç paneline erişmek için
+            lütfen giriş yapın veya kayıt olun.
+        </p>
+
+        <a href="/Account/Login" class="btn welcome-btn btn-login">
+            Giriş Yap
+        </a>
+
+        <a href="/Account/Register" class="btn welcome-btn btn-register">
+            Kayıt Ol
+        </a>
+
+        <div class="welcome-footer">
+            © 2025 Öğrenci Sistemi
+        </div>
+
+    </div>
+
+</div>

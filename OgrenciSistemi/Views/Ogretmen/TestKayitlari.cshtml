@@ -1,0 +1,159 @@
+﻿@model List<OgrenciSistemi.Models.OgrenciTestKaydi>
+
+@{
+    ViewData["Title"] = "Test Kayıtları";
+}
+
+<style>
+    .page-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .page-header {
+        margin-bottom: 24px;
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .test-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.1);
+        transition: all .25s ease;
+        height: 100%;
+    }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.15);
+        }
+
+    .test-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .student-name {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .test-date {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .lesson-badge {
+        display: inline-block;
+        background: rgba(79,70,229,.12);
+        color: #4f46e5;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 14px;
+    }
+
+    .stat-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        font-size: 14px;
+    }
+
+    .stat-label {
+        color: #475569;
+    }
+
+    .stat-value {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .empty-box {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 30px;
+        text-align: center;
+        color: #64748b;
+        box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    }
+</style>
+
+<div class="container-fluid page-container">
+
+    <!-- BAŞLIK -->
+    <div class="page-header">
+        <h2 class="page-title">📝 Test Kayıtları</h2>
+        <p class="page-subtitle">
+            Öğrencilerin çözdüğü testlerin detaylarını buradan inceleyebilirsiniz
+        </p>
+    </div>
+
+    <!-- TEST KAYITLARI -->
+    <div class="row">
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var kayit in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="test-card">
+
+                        <div class="test-header">
+                            <div class="student-name">
+                                @kayit.User.Email
+                            </div>
+                            <div class="test-date">
+                                @kayit.Tarih.ToString("dd.MM.yyyy")
+                            </div>
+                        </div>
+
+                        <div class="lesson-badge">
+                            @kayit.Ders.DersAdi
+                        </div>
+
+                        <div class="stat-row">
+                            <span class="stat-label">Çözülen Soru</span>
+                            <span class="stat-value">@kayit.CozulenSoruSayisi</span>
+                        </div>
+
+                        <div class="stat-row">
+                            <span class="stat-label">Doğru</span>
+                            <span class="stat-value">@kayit.DogruSayisi</span>
+                        </div>
+
+                        <div class="stat-row">
+                            <span class="stat-label">Yanlış</span>
+                            <span class="stat-value">@kayit.YanlisSayisi</span>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="empty-box">
+                    Henüz test kaydı bulunmuyor.
+                </div>
+            </div>
+        }
+
+    </div>
+
+</div>

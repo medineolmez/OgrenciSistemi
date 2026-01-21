@@ -1,0 +1,169 @@
+﻿@model List<OgrenciSistemi.Models.OgrenciCalismaOzetViewModel>
+
+@{
+    ViewData["Title"] = "Çalışma Süresi Sıralaması";
+    string tur = (ViewBag.ZamanTuru as string) ?? "gun";
+}
+
+<style>
+    .rank-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 32px;
+    }
+
+    .rank-card {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 14px 36px rgba(0,0,0,.12);
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .rank-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .rank-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .rank-filter {
+        margin-top: 18px;
+    }
+
+    .rank-select {
+        border-radius: 14px;
+        padding: 8px 14px;
+        border: 1px solid #c7d2fe;
+        font-weight: 600;
+        color: #4f46e5;
+    }
+
+    .rank-row {
+        background: #f8fafc;
+        border-radius: 18px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: .2s;
+    }
+
+        .rank-row:hover {
+            background: #eef2ff;
+        }
+
+    .rank-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .rank-index {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+        color: #fff;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .rank-name {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .rank-email {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .rank-metric {
+        text-align: right;
+    }
+
+    .rank-min {
+        font-weight: 700;
+        color: #4f46e5;
+    }
+
+    .rank-hour {
+        font-size: 13px;
+        color: #64748b;
+    }
+</style>
+
+<div class="container-fluid rank-container">
+
+    <div class="rank-card">
+
+        <!-- BAŞLIK -->
+        <div class="mb-4">
+            <h2 class="rank-title">⏱ Öğrenci Çalışma Süresi Sıralaması</h2>
+            <p class="rank-subtitle">
+                Öğrencilerin çalışma sürelerine göre performans sıralaması
+            </p>
+
+            <div class="rank-filter">
+                <form method="get" asp-action="Index" asp-controller="CalismaRapor">
+                    <select name="tur" class="rank-select" onchange="this.form.submit()">
+                        <option value="gun" selected="@(tur=="gun")">Günlük</option>
+                        <option value="hafta" selected="@(tur=="hafta")">Haftalık</option>
+                        <option value="ay" selected="@(tur=="ay")">Aylık</option>
+                        <option value="toplam" selected="@(tur=="toplam")">Toplam</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        <!-- LİSTE -->
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var o = Model[i];
+            double saat =
+            tur == "gun" ? o.BugunDakika / 60.0 :
+            tur == "hafta" ? o.BuHaftaDakika / 60.0 :
+            tur == "ay" ? o.BuAyDakika / 60.0 :
+            o.ToplamDakika / 60.0;
+
+            int dakika =
+            tur == "gun" ? o.BugunDakika :
+            tur == "hafta" ? o.BuHaftaDakika :
+            tur == "ay" ? o.BuAyDakika :
+            o.ToplamDakika;
+
+            <div class="rank-row">
+                <div class="rank-left">
+                    <div class="rank-index">@(i + 1)</div>
+                    <div>
+                        <div class="rank-name">
+                            @(string.IsNullOrEmpty(o.AdSoyad) ? "-" : o.AdSoyad)
+                        </div>
+                        <div class="rank-email">@o.Email</div>
+                    </div>
+                </div>
+
+                <div class="rank-metric">
+                    <div class="rank-min">@dakika dk</div>
+                    <div class="rank-hour">@saat.ToString("0.0") saat</div>
+                </div>
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center mt-4">
+                Henüz sıralama verisi yok.
+            </div>
+        }
+
+    </div>
+</div>

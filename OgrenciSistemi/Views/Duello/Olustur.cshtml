@@ -1,0 +1,126 @@
+﻿@{
+    ViewData["Title"] = "Düello Oluştur";
+    var dersler = ViewBag.Dersler as List<OgrenciSistemi.Models.Ders>;
+}
+
+<style>
+    .duello-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .duello-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 28px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.12);
+        max-width: 720px;
+        margin: auto;
+    }
+
+    .duello-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .duello-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+
+    .btn-create {
+        background: linear-gradient(135deg,#4f46e5,#6366f1);
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 12px 26px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 10px 25px rgba(79,70,229,.35);
+    }
+
+        .btn-create:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+    .info-box {
+        background: #f8fafc;
+        border-radius: 14px;
+        padding: 16px;
+        font-size: 14px;
+        color: #475569;
+        margin-bottom: 24px;
+    }
+</style>
+
+<div class="container-fluid duello-container">
+
+    <div class="duello-card">
+
+        <!-- BAŞLIK -->
+        <div class="text-center mb-4">
+            <h2 class="duello-title">⚔️ Yeni Düello Oluştur</h2>
+            <p class="duello-subtitle">
+                Ders seçimini yap, tarihleri belirle ve düelloyu başlat
+            </p>
+        </div>
+
+        <div class="info-box">
+            ⏱️ Düello süresi başlangıç ve bitiş saatlerine göre otomatik hesaplanır.
+        </div>
+
+        <!-- FORM -->
+        <form asp-action="Olustur" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Ders</label>
+                <select name="dersId" class="form-control" required>
+                    @foreach (var d in dersler)
+                    {
+                        <option value="@d.Id">@d.DersAdi</option>
+                    }
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Başlangıç Tarihi & Saati</label>
+                    <input type="datetime-local"
+                           name="baslangic"
+                           class="form-control"
+                           required />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Bitiş Tarihi & Saati</label>
+                    <input type="datetime-local"
+                           name="bitis"
+                           class="form-control"
+                           required />
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-create btn-lg">
+                    🚀 Düelloyu Oluştur
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

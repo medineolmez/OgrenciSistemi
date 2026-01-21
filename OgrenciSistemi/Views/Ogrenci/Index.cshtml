@@ -1,0 +1,214 @@
+﻿@{
+    ViewData["Title"] = "Öğrenci Paneli";
+}
+
+@{
+    string basariClass = "info";
+    if (ViewBag.Basari < 50)
+        basariClass = "danger";
+    else if (ViewBag.Basari < 75)
+        basariClass = "warning";
+}
+
+<style>
+    .hero-soft {
+        background: linear-gradient(135deg,#4f46e5,#38bdf8);
+        border-radius: 20px;
+        padding: 26px 32px;
+        color: white;
+        box-shadow: 0 16px 34px rgba(0,0,0,.22);
+    }
+
+    .btn-soft {
+        background: white;
+        color: #0f172a;
+        border-radius: 14px;
+        padding: 12px 26px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .card-soft {
+        background: #f9fafb;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.10);
+        height: 100%;
+    }
+
+    .icon-soft {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+    }
+
+        .icon-soft.green {
+            background: linear-gradient(135deg,#22c55e,#4ade80);
+        }
+
+        .icon-soft.cyan {
+            background: linear-gradient(135deg,#06b6d4,#67e8f9);
+        }
+
+        .icon-soft.fire {
+            background: linear-gradient(135deg,#f97316,#ef4444);
+        }
+
+    .text-soft {
+        color: #64748b;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- HERO -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="hero-soft d-flex justify-content-between align-items-center">
+                <div>
+                    <h2>Bugün odaklanıyoruz ✨</h2>
+                    <p>@ViewBag.Motivasyon</p>
+                </div>
+                <a href="/CalismaSuresi" class="btn-soft">
+                    <i class="fas fa-play mr-2"></i> Çalışmaya Başla
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- METRİKLER -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card-soft">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="icon-soft mr-3"><i class="fas fa-clock"></i></div>
+                    <strong>Bugün</strong>
+                </div>
+                <h2>@ViewBag.Bugun dk</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-soft">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="icon-soft green mr-3"><i class="fas fa-calendar-week"></i></div>
+                    <strong>Bu Hafta</strong>
+                </div>
+                <h2>@ViewBag.Hafta dk</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-soft">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="icon-soft cyan mr-3"><i class="fas fa-chart-line"></i></div>
+                    <strong>Başarı Oranı</strong>
+                </div>
+                <h2>@ViewBag.Basari %</h2>
+
+                <div class="progress mt-2" style="height:8px;">
+                    <div class="progress-bar bg-@basariClass"
+                         style="width:@ViewBag.Basari%">
+                    </div>
+                </div>
+
+                <small class="text-soft mt-1 d-block">
+                    @ViewBag.BasariMesaj
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT KARTLAR -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card-soft d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>Çalışma Alışkanlığı</strong>
+                    <h2>@ViewBag.Son7GunCalisma</h2>
+                    <small class="text-soft">Son 7 günde çalışılan gün</small>
+                </div>
+                <div class="icon-soft fire"><i class="fas fa-fire"></i></div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card-soft d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>Odak Alanın</strong>
+                    <h4>@ViewBag.EnCokDers</h4>
+                    <small class="text-soft">En çok zaman ayırdığın ders</small>
+                </div>
+                <div class="icon-soft cyan"><i class="fas fa-book-open"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAFİKLER -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card-soft">
+                <strong>Haftalık Çalışma</strong>
+                <canvas id="haftalikMiniChart" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card-soft">
+                <strong>Aylık Çalışma</strong>
+                <canvas id="aylikMiniChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const haftalikLabels = @Html.Raw(Json.Serialize(ViewBag.HaftalikGunler));
+    const haftalikValues = @Html.Raw(Json.Serialize(ViewBag.HaftalikDakikalar));
+
+    const aylikLabels = @Html.Raw(Json.Serialize(ViewBag.AylikGunler));
+    const aylikValues = @Html.Raw(Json.Serialize(ViewBag.AylikDakikalar));
+
+    new Chart(document.getElementById('haftalikMiniChart'), {
+        type: 'bar',
+        data: {
+            labels: haftalikLabels,
+            datasets: [{
+                data: haftalikValues,
+                backgroundColor: '#6366f1',
+                borderRadius: 8
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    new Chart(document.getElementById('aylikMiniChart'), {
+        type: 'line',
+        data: {
+            labels: aylikLabels,
+            datasets: [{
+                data: aylikValues,
+                borderColor: '#06b6d4',
+                backgroundColor: 'rgba(6,182,212,.25)',
+                fill: true,
+                tension: .4
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>

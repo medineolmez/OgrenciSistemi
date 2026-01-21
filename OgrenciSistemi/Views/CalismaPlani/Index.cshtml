@@ -1,0 +1,190 @@
+﻿@model IEnumerable<OgrenciSistemi.Models.CalismaPlani>
+@using OgrenciSistemi.Models
+
+@{
+    ViewData["Title"] = "Çalışma Planım";
+    var dersler = ViewBag.Dersler as List<Ders>;
+}
+
+<style>
+    .plan-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .plan-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+
+    .plan-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .plan-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    /*  YENİ PLAN BUTONU (GRADIENT MAVİ)  */
+    .btn-gradient {
+        background: linear-gradient(135deg,#4f46e5,#38bdf8);
+        color: #fff;
+        border-radius: 14px;
+        padding: 10px 18px;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 10px 25px rgba(79,70,229,.35);
+    }
+
+        .btn-gradient:hover {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+    .plan-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.1);
+        transition: all .25s ease;
+        height: 100%;
+    }
+
+        .plan-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.15);
+        }
+
+    /*  GÜN ETİKETİ (PAZARTESİ vb.)  */
+    .plan-day {
+        display: inline-block;
+        background: rgba(99,102,241,.12);
+        color: #4f46e5;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .plan-ders {
+        font-size: 18px;
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .plan-time {
+        font-size: 14px;
+        color: #475569;
+        margin-top: 6px;
+    }
+
+    .plan-actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+    }
+
+    /*  DÜZENLE (SABİT INDIGO)  */
+    .btn-edit {
+        background: #4f46e5;
+        color: #fff;
+        border-radius: 12px;
+        padding: 6px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 6px 16px rgba(79,70,229,.35);
+    }
+
+        .btn-edit:hover {
+            background: #4338ca;
+            color: #fff;
+        }
+
+    /* === SİL  */
+    .btn-delete {
+        background: #ef4444;
+        color: #fff;
+        border-radius: 12px;
+        padding: 6px 16px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            color: #fff;
+        }
+</style>
+
+<div class="container-fluid plan-container">
+
+    <!-- BAŞLIK -->
+    <div class="plan-header">
+        <div>
+            <h2 class="plan-title">Çalışma Planım</h2>
+            <p class="plan-subtitle">
+                Haftalık çalışma düzenini buradan planlayabilirsin
+            </p>
+        </div>
+
+        <a href="/CalismaPlani/Create" class="btn-gradient">
+            <i class="fas fa-plus mr-1"></i> Yeni Plan
+        </a>
+    </div>
+
+    <!-- PLANLAR -->
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12">
+                <div class="alert alert-info">
+                    Henüz bir çalışma planı eklenmemiş.
+                </div>
+            </div>
+        }
+        else
+        {
+            @foreach (var p in Model)
+            {
+                var dersAdi = dersler?.FirstOrDefault(d => d.Id == p.DersId)?.DersAdi;
+
+                <div class="col-md-4 mb-4">
+                    <div class="plan-card">
+                        <div class="plan-day">@p.Gun</div>
+
+                        <div class="plan-ders">
+                            @dersAdi
+                        </div>
+
+                        <div class="plan-time">
+                            <i class="fas fa-clock mr-1"></i>
+                            @p.BaslamaSaati - @p.BitisSaati
+                        </div>
+
+                        <div class="plan-actions">
+                            <a href="/CalismaPlani/Edit/@p.Id" class="btn btn-edit">
+                                Düzenle
+                            </a>
+
+                            <form method="post"
+                                  action="/CalismaPlani/Delete"
+                                  onsubmit="return confirm('Bu planı silmek istediğine emin misin?');">
+                                <input type="hidden" name="id" value="@p.Id" />
+                                <button type="submit" class="btn btn-delete">
+                                    Sil
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+</div>

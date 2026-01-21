@@ -1,0 +1,121 @@
+﻿@model OgrenciSistemi.Models.Duello
+
+@{
+    ViewData["Title"] = "Düello Düzenle";
+}
+
+<style>
+    .duello-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .duello-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 28px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.12);
+        max-width: 520px;
+        width: 100%;
+    }
+
+    .duello-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .duello-subtitle {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px 14px;
+        border: 1px solid #d1d5db;
+    }
+
+        .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,.2);
+        }
+
+    .btn-save {
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+        color: #ffffff;
+        border-radius: 14px;
+        padding: 12px 22px;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 10px 24px rgba(99,102,241,.35);
+    }
+
+        .btn-save:hover {
+            background: linear-gradient(135deg,#4f46e5,#6366f1);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+</style>
+
+<div class="container-fluid duello-container">
+
+    <div class="duello-card">
+
+        <!-- BAŞLIK -->
+        <div class="text-center mb-4">
+            <h3 class="duello-title">⚔️ Düello Düzenle</h3>
+            <p class="duello-subtitle">
+                Düelloya ait ders ve tarih bilgilerini güncelleyebilirsiniz
+            </p>
+        </div>
+
+        <!-- FORM -->
+        <form asp-action="Duzenle" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Ders</label>
+                <select asp-for="DersId"
+                        asp-items="@(new SelectList(ViewBag.Dersler, "Id", "DersAdi"))"
+                        class="form-control">
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Başlangıç Tarihi</label>
+                <input type="datetime-local"
+                       name="BaslangicTarihi"
+                       value="@Model.BaslangicTarihi.ToString("yyyy-MM-ddTHH:mm")"
+                       class="form-control" />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Bitiş Tarihi</label>
+                <input type="datetime-local"
+                       name="BitisTarihi"
+                       value="@Model.BitisTarihi.ToString("yyyy-MM-ddTHH:mm")"
+                       class="form-control" />
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-save">
+                    💾 Değişiklikleri Kaydet
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

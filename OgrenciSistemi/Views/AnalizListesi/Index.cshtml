@@ -1,0 +1,128 @@
+﻿@model List<OgrenciSistemi.Models.ApplicationUser>
+
+<style>
+    .analysis-list-wrapper {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+        animation: fadeIn .4s ease;
+    }
+
+    .analysis-header h2 {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .analysis-header p {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .analysis-table {
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 14px 32px rgba(0,0,0,.12);
+    }
+
+        .analysis-table thead {
+            background: #f1f5f9;
+        }
+
+        .analysis-table th {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            border: none;
+        }
+
+        .analysis-table td {
+            font-size: 14px;
+            color: #475569;
+            vertical-align: middle;
+            border-top: 1px solid #e2e8f0;
+        }
+
+    .analysis-btn {
+        border-radius: 10px;
+        font-size: 13px;
+        padding: 6px 12px;
+        margin-right: 6px;
+    }
+
+    .btn-anlik {
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+        color: #fff;
+        border: none;
+    }
+
+    .btn-son {
+        background: #e2e8f0;
+        color: #334155;
+        border: none;
+    }
+
+    .btn-anlik:hover {
+        opacity: .9;
+    }
+
+    .btn-son:hover {
+        background: #cbd5f5;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container-fluid analysis-list-wrapper">
+
+    <!-- BAŞLIK -->
+    <div class="analysis-header mb-4">
+        <h2>🧠 Öğrenci Analiz Listesi</h2>
+        <p>Öğrencilerin anlık ve geçmiş analiz raporlarına erişim</p>
+    </div>
+
+    <!-- TABLO -->
+    <div class="analysis-table table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Ad Soyad</th>
+                    <th>Email</th>
+                    <th style="width:260px;">Analiz İşlemleri</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ogr in Model)
+                {
+                    <tr>
+                        <td><strong>@ogr.Ad @ogr.Soyad</strong></td>
+                        <td>@ogr.Email</td>
+                        <td>
+                            <a href="/Analiz?ogrId=@ogr.Id"
+                               class="btn analysis-btn btn-anlik">
+                                Anlık Analiz
+                            </a>
+
+                            <a href="/Analiz/SonAnaliz?ogrId=@ogr.Id"
+                               class="btn analysis-btn btn-son">
+                                Son Analiz
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

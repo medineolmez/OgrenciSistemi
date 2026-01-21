@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Yeni Kullanıcı";
+}
+
+<style>
+    .admin-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+        min-height: calc(100vh - 120px);
+    }
+
+    .admin-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .admin-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .admin-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .admin-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.12);
+        max-width: 520px;
+        width: 100%;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 14px;
+        border: 1px solid #e2e8f0;
+    }
+
+        .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px rgba(99,102,241,.15);
+        }
+
+    .btn-save {
+        background: linear-gradient(135deg,#4f46e5,#6366f1);
+        color: #ffffff;
+        border-radius: 14px;
+        padding: 12px 28px;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 10px 26px rgba(79,70,229,.35);
+        width: 100%;
+    }
+
+        .btn-save:hover {
+            background: linear-gradient(135deg,#4338ca,#4f46e5);
+            transform: translateY(-1px);
+            color: #ffffff;
+        }
+</style>
+
+<div class="container-fluid admin-container">
+
+    <!-- BAŞLIK -->
+    <div class="admin-header">
+        <h2 class="admin-title">Yeni Kullanıcı</h2>
+        <p class="admin-subtitle">
+            Sisteme manuel olarak yeni bir kullanıcı ekleyin
+        </p>
+    </div>
+
+    @if (ViewBag.Hata != null)
+    {
+        <div class="alert alert-danger text-center mb-4">
+            @ViewBag.Hata
+        </div>
+    }
+
+    <!-- ORTALANMIŞ FORM -->
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-10 d-flex justify-content-center">
+
+            <div class="admin-card">
+
+                <form method="post">
+
+                    <div class="form-group mb-4">
+                        <label>Email</label>
+                        <input name="email"
+                               type="email"
+                               class="form-control"
+                               placeholder="kullanici@email.com"
+                               required />
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label>Şifre</label>
+                        <input name="sifre"
+                               type="password"
+                               class="form-control"
+                               placeholder="••••••••"
+                               required />
+                    </div>
+
+                    <button class="btn btn-save">
+                        Kaydet
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

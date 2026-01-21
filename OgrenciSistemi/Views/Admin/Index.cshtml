@@ -1,0 +1,199 @@
+﻿@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<style>
+    .admin-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .admin-header {
+        margin-bottom: 28px;
+    }
+
+    .admin-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .admin-subtitle {
+        color: #64748b;
+        font-size: 15px;
+        max-width: 700px;
+    }
+
+    /*  KART  */
+    .admin-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 26px;
+        box-shadow: 0 14px 32px rgba(0,0,0,.08);
+        transition: all .25s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .admin-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(0,0,0,.14);
+        }
+
+    /*  ICON  */
+    .admin-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    .icon-indigo {
+        background: rgba(79,70,229,.14);
+        color: #4f46e5;
+    }
+
+    .icon-slate {
+        background: rgba(100,116,139,.18);
+        color: #334155;
+    }
+
+    .icon-orange {
+        background: rgba(249,115,22,.18);
+        color: #ea580c;
+    }
+
+    .icon-blue {
+        background: rgba(56,189,248,.18);
+        color: #0284c7;
+    }
+
+    /*  TEXT  */
+    .admin-card h5 {
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .admin-card p {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    /*  FOOTER LINK  */
+    .admin-link {
+        font-weight: 600;
+        color: #4f46e5;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .admin-link:hover {
+            color: #4338ca;
+            text-decoration: none;
+        }
+</style>
+
+<div class="container-fluid admin-container">
+
+    <!-- BAŞLIK -->
+    <div class="admin-header">
+        <h2 class="admin-title">Admin Paneli</h2>
+        <p class="admin-subtitle">
+            Merhaba <strong>@User.Identity.Name</strong>,
+            sistemin genel yönetimini buradan gerçekleştirebilirsin.
+            Kullanıcılar, roller ve sistem akışları bu panelden kontrol edilir.
+        </p>
+    </div>
+
+    <!-- KARTLAR -->
+    <div class="row">
+
+        <!-- KULLANICI YÖNETİMİ -->
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-card">
+                <div>
+                    <div class="admin-icon icon-slate">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h5>Kullanıcı Yönetimi</h5>
+                    <p>
+                        Sistemdeki tüm kullanıcıları görüntüle, düzenle ve yönet.
+                    </p>
+                </div>
+
+                <a href="/Admin/Kullanicilar" class="admin-link">
+                    Kullanıcıları Gör <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- BEKLEYEN KAYITLAR -->
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-card">
+                <div>
+                    <div class="admin-icon icon-indigo">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <h5>Bekleyen Kayıtlar</h5>
+                    <p>
+                        Onay bekleyen kullanıcı başvurularını incele.
+                    </p>
+                </div>
+
+                <a href="/Admin/BekleyenKayitlar" class="admin-link">
+                    Kayıtları İncele <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- DÜELLOLAR -->
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-card">
+                <div>
+                    <div class="admin-icon icon-orange">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h5>Düellolar</h5>
+                    <p>
+                        Oluşturulan düelloları ve katılımları kontrol et.
+                    </p>
+                </div>
+
+                <a href="/Duello" class="admin-link">
+                    Düellolara Git <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- RAPORLAR -->
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="admin-card">
+                <div>
+                    <div class="admin-icon icon-blue">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5>Raporlar</h5>
+                    <p>
+                        Sistem geneline ait istatistik ve raporları görüntüle.
+                    </p>
+                </div>
+
+                <a href="/Admin/Raporlar" class="admin-link">
+                    Raporları Aç <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>

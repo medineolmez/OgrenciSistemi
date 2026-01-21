@@ -1,0 +1,166 @@
+﻿@model List<OgrenciSistemi.Models.Message>
+@using System.Security.Claims
+@using OgrenciSistemi.Models
+@inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Mesajlaşma";
+
+    var benimId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var karsiKisi = ViewBag.KarsiKisi as ApplicationUser;
+    var aktifKullanici = await UserManager.GetUserAsync(User);
+
+    bool mesajYazabilirMi = true;
+
+    if (
+        await UserManager.IsInRoleAsync(aktifKullanici, "Ogrenci") &&
+        await UserManager.IsInRoleAsync(karsiKisi, "Admin")
+    )
+    {
+        mesajYazabilirMi = false;
+    }
+}
+
+<style>
+    .chat-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 24px;
+        height: 100%;
+    }
+
+    .chat-card {
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.12);
+        display: flex;
+        flex-direction: column;
+        height: 80vh;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .chat-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+        .chat-header h5 {
+            margin: 0;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .chat-header small {
+            color: #64748b;
+        }
+
+    .chat-body {
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+        background: #f8fafc;
+    }
+
+    .msg {
+        max-width: 70%;
+        padding: 12px 16px;
+        border-radius: 18px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .msg-me {
+        background: linear-gradient(135deg,#4f46e5,#38bdf8);
+        color: #fff;
+        margin-left: auto;
+        border-bottom-right-radius: 6px;
+    }
+
+    .msg-other {
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #e5e7eb;
+        margin-right: auto;
+        border-bottom-left-radius: 6px;
+    }
+
+    .chat-footer {
+        padding: 16px;
+        border-top: 1px solid #e5e7eb;
+        background: #fff;
+    }
+
+    .btn-send {
+        background: #4f46e5;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 14px;
+        padding: 10px 18px;
+        border: none;
+    }
+
+        .btn-send:hover {
+            background: #4338ca;
+            color: #fff;
+        }
+</style>
+
+<div class="container-fluid chat-container">
+
+    <div class="chat-card">
+
+        <!-- BAŞLIK -->
+        <div class="chat-header">
+            <h5>@karsiKisi.Ad @karsiKisi.Soyad</h5>
+            <small>@karsiKisi.Email</small>
+        </div>
+
+        <!-- MESAJLAR -->
+        <div class="chat-body">
+            @foreach (var mesaj in Model)
+            {
+                if (mesaj.SenderId == benimId)
+                {
+                    <div class="msg msg-me">
+                        @mesaj.Content
+                    </div>
+                }
+                else
+                {
+                    <div class="msg msg-other">
+                        @mesaj.Content
+                    </div>
+                }
+            }
+        </div>
+
+        <!-- MESAJ YAZ -->
+        <div class="chat-footer">
+            @if (mesajYazabilirMi)
+            {
+                <form asp-action="Send" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="aliciId" value="@karsiKisi.Id" />
+
+                    <input type="text"
+                           name="mesajIcerigi"
+                           class="form-control"
+                           placeholder="Mesajını yaz..."
+                           required />
+
+                    <button class="btn btn-send">
+                        Gönder
+                    </button>
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-warning mb-0">
+                    Bu kullanıcıya mesaj gönderemezsiniz.
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

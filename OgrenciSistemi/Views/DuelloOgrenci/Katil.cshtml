@@ -1,0 +1,167 @@
+﻿@model OgrenciSistemi.Models.DuelloKatilim
+
+@{
+    ViewData["Title"] = "Düello";
+}
+
+<style>
+    .duello-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .duello-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 28px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.12);
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .duello-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .duello-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .badge-lesson {
+        display: inline-block;
+        background: rgba(79,70,229,.12);
+        color: #4f46e5;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    .timer-box {
+        background: linear-gradient(135deg,#4f46e5,#38bdf8);
+        color: #fff;
+        border-radius: 20px;
+        padding: 26px;
+        text-align: center;
+        margin: 28px 0;
+    }
+
+    .timer-label {
+        font-size: 14px;
+        opacity: .9;
+    }
+
+    .timer-value {
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .btn-finish {
+        background: #ef4444;
+        color: #fff;
+        border-radius: 16px;
+        padding: 12px 22px;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 10px 25px rgba(239,68,68,.35);
+    }
+
+        .btn-finish:hover {
+            background: #dc2626;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container-fluid duello-container">
+
+    <div class="duello-card">
+
+        <!-- BAŞLIK -->
+        <div class="text-center mb-4">
+            <h2 class="duello-title">⚔️ Düello Devam Ediyor</h2>
+            <p class="duello-subtitle">
+                Odaklan, süreyi iyi kullan ve en iyi performansını göster
+            </p>
+
+            <div class="badge-lesson">
+                @Model.Duello.Ders.DersAdi
+            </div>
+        </div>
+
+        <!-- SAYAÇ -->
+        <div class="timer-box">
+            <div class="timer-label">Geçen Süre</div>
+            <div id="sure" class="timer-value">00:00</div>
+        </div>
+
+        <!-- FORM -->
+        <form asp-action="Bitir" method="post" onsubmit="sureyiGonder()">
+
+            <input type="hidden" name="katilimId" value="@Model.Id" />
+            <input type="hidden" name="toplamDakika" id="toplamDakika" />
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Doğru Sayısı</label>
+                    <input type="number"
+                           name="dogru"
+                           class="form-control form-control-lg"
+                           min="0"
+                           required />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Yanlış Sayısı</label>
+                    <input type="number"
+                           name="yanlis"
+                           class="form-control form-control-lg"
+                           min="0"
+                           required />
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-finish btn-lg">
+                    Düelloyu Bitir
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let toplamSaniye = 0;
+
+        function guncelleSure() {
+            toplamSaniye++;
+
+            let dakika = Math.floor(toplamSaniye / 60);
+            let saniye = toplamSaniye % 60;
+
+            let d = dakika < 10 ? "0" + dakika : dakika;
+            let s = saniye < 10 ? "0" + saniye : saniye;
+
+            document.getElementById("sure").innerText = d + ":" + s;
+        }
+
+        setInterval(guncelleSure, 1000);
+
+        function sureyiGonder() {
+            let dakika = Math.ceil(toplamSaniye / 60);
+            document.getElementById("toplamDakika").value = dakika;
+        }
+    </script>
+}

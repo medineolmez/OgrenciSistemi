@@ -1,0 +1,159 @@
+﻿@model OgrenciSistemi.Models.DuelloKatilim
+
+@{
+    ViewData["Title"] = "Düello Sonucu";
+}
+
+<style>
+    .sonuc-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .sonuc-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.12);
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .sonuc-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .sonuc-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .badge-lesson {
+        display: inline-block;
+        background: rgba(79,70,229,.12);
+        color: #4f46e5;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    .rank-card {
+        background: linear-gradient(135deg,#4f46e5,#38bdf8);
+        color: #fff;
+        border-radius: 20px;
+        padding: 22px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .rank-title {
+        font-size: 14px;
+        opacity: .9;
+    }
+
+    .rank-value {
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .stat-card {
+        background: #f8fafc;
+        border-radius: 18px;
+        padding: 20px;
+        text-align: center;
+        height: 100%;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .stat-value {
+        font-size: 26px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .stat-good {
+        color: #16a34a;
+    }
+
+    .stat-bad {
+        color: #dc2626;
+    }
+</style>
+
+<div class="container-fluid sonuc-container">
+
+    <div class="sonuc-card">
+
+        <!-- BAŞLIK -->
+        <div class="text-center mb-4">
+            <h2 class="sonuc-title">🏁 Düello Sonucun</h2>
+            <p class="sonuc-subtitle">
+                Performansın aşağıda detaylı olarak gösteriliyor
+            </p>
+
+            <div class="badge-lesson">
+                @Model.Duello.Ders.DersAdi
+            </div>
+        </div>
+
+        <!-- SIRALAMA -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="rank-card">
+                    <div class="rank-title">Doğru Sayısına Göre Sıralaman</div>
+                    <div class="rank-value">
+                        @ViewBag.DogruSirasi / @ViewBag.ToplamKatilimci
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="rank-card">
+                    <div class="rank-title">Süreye Göre Sıralaman</div>
+                    <div class="rank-value">
+                        @ViewBag.SureSirasi / @ViewBag.ToplamKatilimci
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- İSTATİSTİKLER -->
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="stat-card">
+                    <div class="stat-label">Toplam Süre</div>
+                    <div class="stat-value">
+                        @Model.ToplamSureDakika dk
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="stat-card">
+                    <div class="stat-label">Doğru</div>
+                    <div class="stat-value stat-good">
+                        @Model.DogruSayisi
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="stat-card">
+                    <div class="stat-label">Yanlış</div>
+                    <div class="stat-value stat-bad">
+                        @Model.YanlisSayisi
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

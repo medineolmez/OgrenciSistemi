@@ -1,0 +1,168 @@
+﻿@model string
+@using Markdig
+
+@{
+    ViewData["Title"] = "Öğrenci Analizi";
+    var html = Markdown.ToHtml(Model ?? "");
+}
+
+<style>
+    .analysis-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+        animation: fadeIn .4s ease;
+    }
+
+    .analysis-header {
+        margin-bottom: 26px;
+    }
+
+    .analysis-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .analysis-subtitle {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .info-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.1);
+        height: 100%;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 14px;
+        color: #334155;
+        border-bottom: 1px dashed #e2e8f0;
+    }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+    .info-label {
+        font-weight: 600;
+    }
+
+    .analysis-main {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 14px 34px rgba(0,0,0,.12);
+        height: 100%;
+    }
+
+    .analysis-main-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .analysis-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 18px;
+    }
+
+    .analysis-text {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #475569;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container-fluid analysis-container">
+
+    <!-- BAŞLIK -->
+    <div class="analysis-header">
+        <h2 class="analysis-title">📊 Öğrenci Analizi</h2>
+        <p class="analysis-subtitle">
+            Öğrencinin çalışma alışkanlıkları ve performans değerlendirmesi
+        </p>
+    </div>
+
+    <div class="row">
+
+        <!-- SOL: ÖZET -->
+        <div class="col-md-4 mb-4">
+            <div class="info-card">
+                <h5 class="mb-3 fw-bold">📌 Özet Bilgiler</h5>
+
+                <div class="info-item">
+                    <span class="info-label">Bugün Çalışma</span>
+                    <span>@ViewBag.Bugun dk</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Bu Hafta</span>
+                    <span>@ViewBag.Hafta dk</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Bu Ay</span>
+                    <span>@ViewBag.Ay dk</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Başarı Oranı</span>
+                    <span>%@ViewBag.Basari</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">En Çok Çalışılan Ders</span>
+                    <span>@ViewBag.EnCokDers</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAĞ: ANALİZ -->
+        <div class="col-md-8 mb-4">
+            <div class="analysis-main">
+
+                <div class="analysis-main-title">
+                    <div class="analysis-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    Yapay Zekâ Analiz Raporu
+                </div>
+
+                <div class="analysis-text">
+                    @Html.Raw(html)
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

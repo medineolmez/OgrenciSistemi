@@ -1,0 +1,124 @@
+﻿@model OgrenciSistemi.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<style>
+    .auth-wrapper {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f4f6f9;
+    }
+
+    .auth-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 36px 34px;
+        width: 420px;
+        box-shadow: 0 20px 45px rgba(0,0,0,.15);
+        animation: fadeUp .4s ease;
+    }
+
+    .auth-title {
+        font-weight: 800;
+        color: #0f172a;
+        text-align: center;
+        margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+        text-align: center;
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 26px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+
+    .btn-auth {
+        background: linear-gradient(135deg,#4f46e5,#6366f1);
+        color: white;
+        border-radius: 14px;
+        padding: 12px;
+        font-weight: 700;
+        font-size: 15px;
+        border: none;
+        transition: .25s;
+    }
+
+    .btn-auth:hover {
+        background: linear-gradient(135deg,#4338ca,#4f46e5);
+        transform: translateY(-2px);
+    }
+
+    .validation-summary-errors {
+        margin-top: 14px;
+        font-size: 14px;
+        color: #dc2626;
+        text-align: center;
+    }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h2 class="auth-title">Giriş Yap</h2>
+        <p class="auth-subtitle">
+            Öğrenci, öğretmen veya koç paneline erişmek için giriş yapın
+        </p>
+
+        <form method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="form-label">E-posta</label>
+                <input asp-for="Email" class="form-control" placeholder="ornek@mail.com" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Şifre</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-auth w-100 mt-2">
+                Giriş Yap
+            </button reminder
+        </form>
+
+        <div class="validation-summary-errors">
+            @Html.ValidationSummary()
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

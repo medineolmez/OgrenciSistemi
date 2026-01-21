@@ -1,0 +1,19 @@
+﻿ @{
+    ViewData["Title"] = "Yapay Zekâ Asistanı";
+}
+
+<h2>Yapay Zekâ Asistanı</h2>
+
+<form method="post">
+    <textarea name="prompt" class="form-control" rows="4" placeholder="Sorunuzu yazın..."></textarea>
+    <br />
+    <button class="btn btn-primary">Gönder</button>
+</form>
+
+@if (ViewBag.Response != null)
+{
+    <div class="alert alert-success mt-3">
+        <strong>Cevap:</strong>
+        <p>@ViewBag.Response</p>
+    </div>
+}

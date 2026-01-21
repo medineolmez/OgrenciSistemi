@@ -1,0 +1,135 @@
+﻿@model List<OgrenciSistemi.Models.Message>
+
+@{
+    ViewData["Title"] = "Gelen Mesajlar";
+}
+
+<style>
+    .message-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .message-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .message-subtitle {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .message-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 20px 22px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all .25s ease;
+        margin-bottom: 14px;
+    }
+
+        .message-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.15);
+        }
+
+    .sender-name {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .message-preview {
+        color: #475569;
+        font-size: 14px;
+        margin: 4px 0;
+        max-width: 520px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .message-date {
+        font-size: 12px;
+        color: #94a3b8;
+    }
+
+    .btn-chat {
+        background: linear-gradient(135deg,#6366f1,#38bdf8);
+        color: #fff;
+        border-radius: 12px;
+        padding: 10px 18px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 8px 18px rgba(99,102,241,.35);
+        transition: all .25s ease;
+    }
+
+        .btn-chat:hover {
+            transform: scale(1.05);
+            color: #fff;
+        }
+
+    .empty-box {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 40px;
+        text-align: center;
+        color: #64748b;
+        box-shadow: 0 10px 26px rgba(0,0,0,.08);
+    }
+</style>
+
+<div class="container-fluid message-container">
+
+    <!-- BAŞLIK -->
+    <div class="mb-4">
+        <h2 class="message-title">Gelen Mesajlar</h2>
+        <p class="message-subtitle">
+            Sana gönderilen mesajları buradan görüntüleyebilirsin
+        </p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-box">
+            <h5 class="mb-2">📭 Henüz mesaj yok</h5>
+            <p>Yeni mesaj geldiğinde burada görüntülenecek.</p>
+        </div>
+    }
+    else
+    {
+        foreach (var msg in Model)
+        {
+            <div class="message-card">
+                <div>
+                    <div class="sender-name">
+                        @msg.Sender.Ad @msg.Sender.Soyad
+                    </div>
+
+                    <div class="message-preview">
+                        @msg.Content
+                    </div>
+
+                    <div class="message-date">
+                        @msg.SentDate.ToString("dd.MM.yyyy HH:mm")
+                    </div>
+                </div>
+
+                <a asp-controller="Message"
+                   asp-action="Chat"
+                   asp-route-kisiId="@msg.SenderId"
+                   class="btn-chat">
+                    Sohbete Git
+                </a>
+            </div>
+        }
+    }
+
+</div>

@@ -1,0 +1,183 @@
+﻿@model List<OgrenciSistemi.Models.Duello>
+
+@{
+    ViewData["Title"] = "Düellolarım";
+}
+
+<style>
+    .page-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .page-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 28px;
+    }
+
+    .duello-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 12px 26px rgba(0,0,0,.12);
+        transition: .25s;
+        height: 100%;
+    }
+
+        .duello-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 38px rgba(0,0,0,.16);
+        }
+
+    .duello-title {
+        font-weight: 700;
+        font-size: 17px;
+        color: #0f172a;
+    }
+
+    .duello-meta {
+        font-size: 14px;
+        color: #64748b;
+        margin-top: 6px;
+    }
+
+    .badge-soft {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-wait {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .badge-active {
+        background: #e0e7ff;
+        color: #4338ca;
+    }
+
+    .badge-end {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .btn-edit {
+        background: #ffffff;
+        border: 1px solid #c7d2fe;
+        color: #4338ca;
+        border-radius: 12px;
+        padding: 6px 14px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+        .btn-edit:hover {
+            background: #eef2ff;
+            color: #3730a3;
+        }
+
+    .btn-delete {
+        background: #ffffff;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        border-radius: 12px;
+        padding: 6px 14px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+        .btn-delete:hover {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+    .locked {
+        font-size: 14px;
+        color: #94a3b8;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container-fluid page-container">
+
+    <!-- BAŞLIK -->
+    <div>
+        <h2 class="page-title">⚔️ Düellolarım</h2>
+        <p class="page-subtitle">
+            Katıldığın ve oluşturduğun düelloları buradan takip edebilirsin
+        </p>
+    </div>
+
+    <div class="row">
+        @foreach (var d in Model)
+        {
+            var durum =
+            DateTime.Now < d.BaslangicTarihi ? "Bekliyor" :
+            DateTime.Now <= d.BitisTarihi ? "Devam" : "Bitti";
+
+            <div class="col-md-4 mb-4">
+                <div class="duello-card">
+
+                    <div class="duello-title">
+                        @d.Ders.DersAdi
+                    </div>
+
+                    <div class="duello-meta">
+                        <i class="far fa-clock"></i>
+                        @d.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")
+                        –
+                        @d.BitisTarihi.ToString("dd.MM.yyyy HH:mm")
+                    </div>
+
+                    <div class="my-3">
+                        @if (durum == "Bekliyor")
+                        {
+                            <span class="badge-soft badge-wait">Başlamadı</span>
+                        }
+                        else if (durum == "Devam")
+                        {
+                            <span class="badge-soft badge-active">Devam Ediyor</span>
+                        }
+                        else
+                        {
+                            <span class="badge-soft badge-end">Bitti</span>
+                        }
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        @if (DateTime.Now < d.BitisTarihi)
+                        {
+                            <a href="/Duello/Duzenle/@d.Id" class="btn btn-edit">
+                                Düzenle
+                            </a>
+
+                            <a href="/Duello/Sil/@d.Id"
+                               onclick="return confirm('Bu düelloyu silmek istiyor musun?');"
+                               class="btn btn-delete">
+                                Sil
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="locked">
+                                🔒 Düello tamamlandı
+                            </span>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

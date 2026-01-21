@@ -1,0 +1,152 @@
+﻿@model List<OgrenciSistemi.Models.Duello>
+
+@{
+    ViewData["Title"] = "Tüm Düellolar";
+}
+
+<style>
+    .duel-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 32px;
+    }
+
+    .duel-card {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 14px 36px rgba(0,0,0,.12);
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .duel-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .duel-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .duel-row {
+        background: #f8fafc;
+        border-radius: 18px;
+        padding: 20px 24px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: .2s;
+    }
+
+        .duel-row:hover {
+            background: #eef2ff;
+        }
+
+    .duel-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .duel-lesson {
+        font-weight: 700;
+        font-size: 16px;
+        color: #0f172a;
+    }
+
+    .duel-coach {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .duel-dates {
+        display: flex;
+        gap: 16px;
+        font-size: 13px;
+        color: #475569;
+    }
+
+    .duel-date-box {
+        background: #ffffff;
+        padding: 8px 12px;
+        border-radius: 12px;
+        box-shadow: 0 6px 14px rgba(0,0,0,.08);
+    }
+
+    .duel-action a {
+        background: linear-gradient(135deg,#4f46e5,#6366f1);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .2s;
+        display: inline-block;
+    }
+
+        .duel-action a:hover {
+            opacity: .9;
+            transform: translateY(-1px);
+        }
+</style>
+
+<div class="container-fluid duel-container">
+
+    <div class="duel-card">
+
+        <!-- BAŞLIK -->
+        <div class="mb-4">
+            <h2 class="duel-title">⚔️ Tüm Düellolar</h2>
+            <p class="duel-subtitle">
+                Sistemde oluşturulmuş tüm düelloların listesi
+            </p>
+        </div>
+
+        <!-- İÇERİK -->
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                Henüz oluşturulmuş düello bulunmuyor.
+            </div>
+        }
+        else
+        {
+            foreach (var d in Model)
+            {
+                <div class="duel-row">
+
+                    <div class="duel-left">
+                        <div class="duel-lesson">@d.Ders.DersAdi</div>
+                        <div class="duel-coach">
+                            Koç: @d.Koc.Ad @d.Koc.Soyad
+                        </div>
+                    </div>
+
+                    <div class="duel-dates">
+                        <div class="duel-date-box">
+                            <strong>Başlangıç</strong><br />
+                            @d.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+
+                        <div class="duel-date-box">
+                            <strong>Bitiş</strong><br />
+                            @d.BitisTarihi.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+                    </div>
+
+                    <div class="duel-action">
+                        <a asp-action="Sonuclar"
+                           asp-route-duelloId="@d.Id">
+                            Sonuçları Gör
+                        </a>
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+</div>

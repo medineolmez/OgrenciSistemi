@@ -1,0 +1,145 @@
+﻿@model List<OgrenciSistemi.Models.DuelloKatilim>
+
+@{
+    ViewData["Title"] = "Biten Düellolarım";
+}
+
+<style>
+    .duello-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .duello-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .duello-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .duello-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.08);
+        transition: all .25s ease;
+        height: 100%;
+    }
+
+        .duello-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.12);
+        }
+
+    .duello-ders {
+        font-size: 18px;
+        font-weight: 700;
+        color: #4f46e5;
+    }
+
+    .duello-date {
+        font-size: 14px;
+        color: #475569;
+        margin-top: 6px;
+    }
+
+    .duello-actions {
+        margin-top: 16px;
+    }
+
+    .btn-result {
+        background: linear-gradient(135deg,#4f46e5,#38bdf8);
+        color: #fff;
+        border-radius: 12px;
+        padding: 6px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 6px 16px rgba(79,70,229,.35);
+    }
+
+        .btn-result:hover {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+    .badge-katilmadi {
+        background: #64748b;
+        color: #fff;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .empty-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+</style>
+
+<div class="container-fluid duello-container">
+
+    <!-- BAŞLIK -->
+    <div class="mb-4">
+        <h2 class="duello-title">🏁 Biten Düellolarım</h2>
+        <p class="duello-subtitle">
+            Katıldığın veya kaçırdığın düelloların sonuçlarını buradan görebilirsin
+        </p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-card">
+            <h5 class="mb-2">Henüz biten bir düellon yok</h5>
+            <p class="text-muted mb-0">
+                Düellolar tamamlandıkça burada listelenecek ⚔️
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="duello-card">
+                        <div class="duello-ders">
+                            @item.Duello.Ders.DersAdi
+                        </div>
+
+                        <div class="duello-date">
+                            <i class="fas fa-clock mr-1"></i>
+                            Bitiş: @item.Duello.BitisTarihi.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+
+                        <div class="duello-actions">
+                            @if (item.KatildiMi)
+                            {
+                                <a asp-controller="DuelloOgrenci"
+                                   asp-action="Sonucum"
+                                   asp-route-katilimId="@item.Id"
+                                   class="btn btn-result btn-sm">
+                                    🏁 Sonucumu Gör
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="badge-katilmadi">
+                                    Katılmadın
+                                </span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>

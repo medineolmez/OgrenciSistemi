@@ -1,0 +1,184 @@
+﻿@{
+    ViewData["Title"] = "Öğretmen Paneli";
+}
+
+<style>
+    .teacher-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .teacher-header {
+        margin-bottom: 28px;
+    }
+
+    .teacher-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .teacher-subtitle {
+        color: #64748b;
+        font-size: 14px;
+        max-width: 520px;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.1);
+        transition: all .25s ease;
+        height: 100%;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.15);
+        }
+
+    .stat-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .icon-indigo {
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+    }
+
+    .icon-sky {
+        background: linear-gradient(135deg,#38bdf8,#06b6d4);
+    }
+
+    .icon-emerald {
+        background: linear-gradient(135deg,#10b981,#34d399);
+    }
+
+    .stat-title {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 4px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .quick-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.1);
+        transition: all .25s ease;
+        height: 100%;
+        text-decoration: none;
+        display: block;
+    }
+
+        .quick-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.15);
+            text-decoration: none;
+        }
+
+    .quick-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .quick-text {
+        font-size: 14px;
+        color: #64748b;
+    }
+</style>
+
+<div class="container-fluid teacher-container">
+
+    <!-- BAŞLIK -->
+    <div class="teacher-header">
+        <h2 class="teacher-title">Öğretmen Paneline Hoş Geldiniz</h2>
+        <p class="teacher-subtitle">
+            Öğrencilerinizin çalışmalarını, test performanslarını ve analizlerini
+            buradan kolayca takip edebilirsiniz.
+        </p>
+    </div>
+
+    <!-- İSTATİSTİK KARTLARI -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="stat-card">
+                <div class="stat-icon icon-indigo">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stat-title">Toplam Öğrenci</div>
+                <div class="stat-value">@ViewBag.ToplamOgrenci</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="stat-card">
+                <div class="stat-icon icon-sky">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div class="stat-title">Bugün Çözülen Test</div>
+                <div class="stat-value">@ViewBag.BugunTest</div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="stat-card">
+                <div class="stat-icon icon-emerald">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-title">Aktif Öğrenci</div>
+                <div class="stat-value">@ViewBag.AktifOgrenci</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HIZLI ERİŞİM -->
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <a href="/Ogretmen/Ogrenciler" class="quick-card">
+                <div class="quick-title">Öğrencilerim</div>
+                <div class="quick-text">
+                    Öğrencilerinizin listesini ve durumlarını görüntüleyin
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="/Ogretmen/TestKayitlari" class="quick-card">
+                <div class="quick-title">Test Kayıtları</div>
+                <div class="quick-text">
+                    Çözülen testleri ve başarı durumlarını inceleyin
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a href="/Ogretmen/Analiz" class="quick-card">
+                <div class="quick-title">Analiz</div>
+                <div class="quick-text">
+                    Öğrencilerin genel performans analizlerini görüntüleyin
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>

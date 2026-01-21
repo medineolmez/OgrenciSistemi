@@ -1,0 +1,125 @@
+﻿@model OgrenciSistemi.Models.CalismaGrafiklerViewModel
+
+@{
+    ViewData["Title"] = "Grafiklerim";
+
+    // NULL GELSE BİLE GÜVENLİ HALE GETİRİYORUZ
+    var haftalikLabels   = Model?.HaftalikGunler   ?? Array.Empty<string>();
+    var haftalikValues   = Model?.HaftalikDakikalar?? Array.Empty<int>();
+
+    var aylikLabels      = Model?.AylikGunler      ?? Array.Empty<string>();
+    var aylikValues      = Model?.AylikDakikalar   ?? Array.Empty<int>();
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <h2>Grafiklerim</h2>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <!-- HAFTALIK GRAFİK -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Haftalık Çalışma Grafiğim (Dakika)</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="haftalikChart" height="120"></canvas>
+                <p class="text-muted mt-2" style="font-size: 0.9rem;">
+                    Bu hafta her gün için toplam çalışma süren (dakika) yukarıdaki grafikte gösterilmektedir.
+                </p>
+            </div>
+        </div>
+
+        <!-- AYLIK GRAFİK -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h3 class="card-title">Aylık Çalışma Grafiğim (Dakika)</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="aylikChart" height="120"></canvas>
+                <p class="text-muted mt-2" style="font-size: 0.9rem;">
+                    İçinde bulunduğun ayda gün gün toplam çalışma sürelerin (dakika) aşağıdaki grafikte gösterilmektedir.
+                </p>
+            </div>
+        </div>
+
+        <!-- TOPLAM SÜRELER -->
+        <div class="mt-4">
+            <p><b>Bu hafta toplam:</b> @ViewBag.ToplamHaftaDakika dk (~@ViewBag.ToplamHaftaSaat saat)</p>
+            <p><b>Bu ay toplam:</b> @ViewBag.ToplamAyDakika dk (~@ViewBag.ToplamAySaat saat)</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // C# verilerini JS tarafına taşıyoruz (artık hepsi null-safe)
+    var haftalikLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(haftalikLabels));
+    var haftalikValues = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(haftalikValues));
+
+    var aylikLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(aylikLabels));
+    var aylikValues = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(aylikValues));
+
+    // HAFTALIK (bar grafik)
+    var ctxHafta = document.getElementById('haftalikChart').getContext('2d');
+    new Chart(ctxHafta, {
+        type: 'bar',
+        data: {
+            labels: haftalikLabels,
+            datasets: [{
+                label: 'Dakika',
+                data: haftalikValues,
+                backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Dakika' }
+                },
+                x: {
+                    title: { display: true, text: 'Gün' }
+                }
+            }
+        }
+    });
+
+    // AYLIK (line grafik)
+    var ctxAy = document.getElementById('aylikChart').getContext('2d');
+    new Chart(ctxAy, {
+        type: 'line',
+        data: {
+            labels: aylikLabels,
+            datasets: [{
+                label: 'Dakika',
+                data: aylikValues,
+                fill: false,
+                tension: 0.3,
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 2,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Dakika' }
+                },
+                x: {
+                    title: { display: true, text: 'Gün' }
+                }
+            }
+        }
+    });
+</script>

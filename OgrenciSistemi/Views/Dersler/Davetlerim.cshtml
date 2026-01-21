@@ -1,0 +1,170 @@
+﻿@model List<OgrenciSistemi.Models.DuelloKatilim>
+
+@{
+    ViewData["Title"] = "Düello Davetlerim";
+    var simdi = DateTime.Now;
+}
+
+<style>
+    .duel-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .duel-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .duel-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.08);
+        transition: all .25s ease;
+        height: 100%;
+    }
+
+        .duel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.12);
+        }
+
+    .duel-ders {
+        font-size: 18px;
+        font-weight: 700;
+        color: #4f46e5;
+    }
+
+    .duel-time {
+        font-size: 14px;
+        color: #475569;
+    }
+
+    .badge-soft {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .badge-wait {
+        background: #e5e7eb;
+        color: #374151;
+    }
+
+    .badge-active {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .badge-joined {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .badge-missed {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .btn-join {
+        background: linear-gradient(135deg,#4f46e5,#38bdf8);
+        color: #fff;
+        border-radius: 14px;
+        padding: 6px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-result {
+        background: #0ea5e9;
+        color: #fff;
+        border-radius: 14px;
+        padding: 6px 16px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container-fluid duel-container">
+
+    <div class="mb-4">
+        <h2 class="duel-title">⚔️ Düello Davetlerim</h2>
+        <p class="text-muted">Sana gönderilen aktif ve geçmiş düellolar</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz sana gönderilmiş bir düello daveti yok.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var katilim in Model)
+            {
+                var d = katilim.Duello;
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="duel-card">
+
+                        <div class="duel-ders mb-2">
+                            @d.Ders.DersAdi
+                        </div>
+
+                        <div class="duel-time">
+                            🕒 Başlangıç: @d.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+                        <div class="duel-time">
+                            ⏰ Bitiş: @d.BitisTarihi.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+
+                        <div class="mt-3">
+
+                            @if (katilim.KatildiMi)
+                            {
+                                <span class="badge-soft badge-joined">Katıldınız</span>
+                            }
+                            else if (simdi < d.BaslangicTarihi)
+                            {
+                                <span class="badge-soft badge-wait">Henüz Başlamadı</span>
+                            }
+                            else if (simdi >= d.BaslangicTarihi && simdi <= d.BitisTarihi)
+                            {
+                                <a asp-controller="DuelloOgrenci"
+                                   asp-action="Katil"
+                                   asp-route-katilimId="@katilim.Id"
+                                   class="btn btn-join btn-sm">
+                                    Düelloya Katıl
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="badge-soft badge-missed">Katılmadı</span>
+                            }
+
+                        </div>
+
+                        @if (katilim.KatildiMi)
+                        {
+                            <div class="mt-3">
+                                <a asp-controller="DuelloOgrenci"
+                                   asp-action="Sonucum"
+                                   asp-route-katilimId="@katilim.Id"
+                                   class="btn btn-result btn-sm">
+                                    🏁 Sonucumu Gör
+                                </a>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>

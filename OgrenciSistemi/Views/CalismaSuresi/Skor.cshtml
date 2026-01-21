@@ -1,0 +1,205 @@
+﻿@{
+    ViewData["Title"] = "Toplam Skorum";
+}
+
+<style>
+    .skor-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .skor-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .skor-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    /* SKOR KARTLARI */
+    .skor-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 26px;
+        box-shadow: 0 14px 32px rgba(0,0,0,.1);
+        transition: all .25s ease;
+        height: 100%;
+        text-align: center;
+    }
+
+        .skor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(0,0,0,.15);
+        }
+
+    .skor-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 22px;
+        margin: 0 auto 12px;
+    }
+
+    .icon-today {
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+    }
+
+    .icon-week {
+        background: linear-gradient(135deg,#8b5cf6,#6366f1);
+    }
+
+    .icon-month {
+        background: linear-gradient(135deg,#38bdf8,#06b6d4);
+    }
+
+    .skor-label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #64748b;
+        margin-bottom: 6px;
+    }
+
+    .skor-value {
+        font-size: 32px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .skor-unit {
+        font-size: 14px;
+        font-weight: 600;
+        color: #475569;
+    }
+
+    /* SOFT KART */
+    .card-soft {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        height: 100%;
+    }
+
+        .card-soft h6 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+    .icon-soft {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+    }
+
+        .icon-soft.fire {
+            background: linear-gradient(135deg,#f97316,#ef4444);
+        }
+</style>
+
+<div class="container-fluid skor-container">
+
+    <!-- BAŞLIK -->
+    <div class="mb-4">
+        <h2 class="skor-title">Toplam Skorum</h2>
+        <p class="skor-subtitle">
+            Bugün, bu hafta ve bu ay boyunca yaptığın toplam çalışma süreleri
+        </p>
+    </div>
+
+    <!-- MOTİVASYON -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card-soft d-flex align-items-center justify-content-between">
+                <div>
+                    <h5 class="mb-1">Motivasyon</h5>
+                    <p class="mb-0 text-muted">
+                        Bu hafta <strong>@ViewBag.HaftaToplam dk</strong> çalıştın. Harika gidiyorsun 🔥
+                    </p>
+                </div>
+                <div class="icon-soft fire">
+                    <i class="fas fa-bolt"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SKOR ÖZETLERİ -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="skor-card">
+                <div class="skor-icon icon-today">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="skor-label">Bugün</div>
+                <div class="skor-value">
+                    @ViewBag.GunToplam <span class="skor-unit">dk</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="skor-card">
+                <div class="skor-icon icon-week">
+                    <i class="fas fa-calendar-week"></i>
+                </div>
+                <div class="skor-label">Bu Hafta</div>
+                <div class="skor-value">
+                    @ViewBag.HaftaToplam <span class="skor-unit">dk</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="skor-card">
+                <div class="skor-icon icon-month">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="skor-label">Bu Ay</div>
+                <div class="skor-value">
+                    @ViewBag.AyToplam <span class="skor-unit">dk</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ALT BİLGİLER (YAN YANA) -->
+    <div class="row mb-4">
+
+        <div class="col-md-6 mb-3">
+            <div class="card-soft">
+                <h6>Son Aktivite</h6>
+                <h4 class="mb-1">@ViewBag.SonAktivite</h4>
+                <small class="text-muted">@ViewBag.SonAktiviteTarih</small>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card-soft">
+                <h6>Bu Hafta</h6>
+                <h4 class="mb-1">@ViewBag.HaftaGunSayisi Gün</h4>
+                <small class="text-muted">
+                    Toplam @ViewBag.HaftaToplam dk çalıştın
+                </small>
+            </div>
+        </div>
+
+    </div>
+
+</div>

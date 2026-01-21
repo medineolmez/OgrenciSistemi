@@ -1,0 +1,186 @@
+﻿@model List<OgrenciSistemi.Models.DuelloKatilim>
+
+@{
+    ViewData["Title"] = "Düello Sonuçları";
+    var aktif = ViewBag.Siralama as string;
+    var duelloId = ViewBag.DuelloId;
+}
+
+<style>
+    .page-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 30px;
+    }
+
+    .card-box {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 28px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.12);
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .page-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 20px;
+    }
+
+    .sort-box {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .sort-btn {
+        padding: 10px 18px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 2px solid #e2e8f0;
+        color: #334155;
+        transition: .2s;
+        background: #f8fafc;
+    }
+
+        .sort-btn.active {
+            background: #ffffff;
+            border-color: #6366f1;
+            color: #4338ca;
+        }
+
+    .result-row {
+        background: #f8fafc;
+        border-radius: 18px;
+        padding: 18px 22px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+        align-items: center;
+        margin-bottom: 12px;
+        transition: .2s;
+    }
+
+        .result-row:hover {
+            background: #eef2ff;
+        }
+
+        .result-row.inactive {
+            background: #f1f5f9;
+            opacity: .7;
+        }
+
+    .student-name {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .stat {
+        text-align: center;
+        font-size: 14px;
+        color: #475569;
+    }
+
+        .stat strong {
+            display: block;
+            font-size: 16px;
+            color: #0f172a;
+        }
+
+    .status-ok {
+        color: #16a34a;
+        font-weight: 700;
+    }
+
+    .status-no {
+        color: #dc2626;
+        font-weight: 700;
+    }
+</style>
+
+<div class="container-fluid page-container">
+
+    <div class="card-box">
+
+        <!-- BAŞLIK -->
+        <div class="mb-3">
+            <h2 class="page-title">🏆 Düello Sonuçları</h2>
+            <p class="page-subtitle">
+                Öğrencilerin düellodaki performans bilgileri
+            </p>
+        </div>
+
+        <!-- SIRALAMA -->
+        <div class="sort-box">
+            <a asp-action="Sonuclar"
+               asp-route-duelloId="@duelloId"
+               asp-route-siralama="dogru"
+               class="sort-btn @(aktif == "dogru" ? "active" : "")">
+                🔢 Doğru Sayısı
+            </a>
+
+            <a asp-action="Sonuclar"
+               asp-route-duelloId="@duelloId"
+               asp-route-siralama="sure"
+               class="sort-btn @(aktif == "sure" ? "active" : "")">
+                ⏱ Süre
+            </a>
+        </div>
+
+        <!-- SONUÇLAR -->
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="result-row @(item.KatildiMi ? "" : "inactive")">
+
+                    <div class="student-name">
+                        @item.Ogrenci.Ad @item.Ogrenci.Soyad
+                    </div>
+
+                    <div class="stat">
+                        <strong>@item.ToplamSureDakika</strong>
+                        dk
+                    </div>
+
+                    <div class="stat">
+                        <strong>@item.DogruSayisi</strong>
+                        Doğru
+                    </div>
+
+                    <div class="stat">
+                        <strong>@item.YanlisSayisi</strong>
+                        Yanlış
+                    </div>
+
+                    <div class="stat">
+                        @if (item.KatildiMi)
+                        {
+                            <span class="status-ok">Katıldı</span>
+                        }
+                        else
+                        {
+                            <span class="status-no">Katılmadı</span>
+                        }
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-info text-center mt-3">
+                Henüz düelloya katılım yok.
+            </div>
+        }
+
+    </div>
+
+</div>

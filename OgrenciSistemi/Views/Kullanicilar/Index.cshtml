@@ -1,0 +1,135 @@
+﻿@model List<OgrenciSistemi.Models.KullaniciListeViewModel>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+}
+
+<style>
+    .admin-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 32px;
+    }
+
+    .admin-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 32px;
+        box-shadow: 0 18px 45px rgba(0,0,0,.12);
+    }
+
+    .admin-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .admin-subtitle {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .table {
+        border-collapse: separate;
+        border-spacing: 0 12px;
+    }
+
+        .table thead th {
+            border: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .table tbody tr {
+            background: #f8fafc;
+            border-radius: 14px;
+            box-shadow: 0 6px 14px rgba(0,0,0,.06);
+        }
+
+        .table tbody td {
+            border: none;
+            padding: 16px;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+    .role-badge {
+        display: inline-block;
+        background: rgba(79,70,229,.12);
+        color: #4f46e5;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 13px;
+        margin-right: 6px;
+    }
+
+    .btn-role {
+        background: linear-gradient(135deg,#4f46e5,#6366f1);
+        color: #fff;
+        border-radius: 14px;
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 6px 16px rgba(79,70,229,.35);
+    }
+
+        .btn-role:hover {
+            color: #fff;
+            transform: translateY(-1px);
+        }
+</style>
+
+<div class="container-fluid admin-container">
+
+    <div class="admin-card">
+
+        <!-- BAŞLIK -->
+        <div class="mb-4">
+            <h2 class="admin-title">👥 Kullanıcı Yönetimi</h2>
+            <p class="admin-subtitle">
+                Sistemdeki kullanıcıları ve rollerini yönetin
+            </p>
+        </div>
+
+        <!-- TABLO -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Roller</th>
+                    <th style="width:140px">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@user.Email</strong>
+                        </td>
+
+                        <td>
+                            @foreach (var rol in user.Roles)
+                            {
+                                <span class="role-badge">@rol</span>
+                            }
+                        </td>
+
+                        <td>
+                            <a asp-action="RolAta"
+                               asp-route-id="@user.Id"
+                               class="btn btn-role btn-sm">
+                                Rol Ata
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

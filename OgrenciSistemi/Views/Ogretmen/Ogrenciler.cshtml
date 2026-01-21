@@ -1,0 +1,135 @@
+﻿
+@using Microsoft.AspNetCore.Identity
+@model List<ApplicationUser>
+
+@{
+    ViewData["Title"] = "Öğrencilerim";
+}
+
+<style>
+    .page-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .page-header {
+        margin-bottom: 24px;
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .student-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 18px 20px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.1);
+        transition: all .25s ease;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .student-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.15);
+        }
+
+    .student-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .student-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .student-name {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .student-email {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .empty-box {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 30px;
+        text-align: center;
+        color: #64748b;
+        box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    }
+</style>
+
+<div class="container-fluid page-container">
+
+    <!-- BAŞLIK -->
+    <div class="page-header">
+        <h2 class="page-title">👨‍🎓 Öğrencilerim</h2>
+        <p class="page-subtitle">
+            Size atanmış öğrencilerin listesini buradan görüntüleyebilirsiniz
+        </p>
+    </div>
+
+    <!-- ÖĞRENCİLER -->
+    <div class="row">
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var o in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="student-card">
+
+                        <div class="student-left">
+                            <div class="student-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+
+                            <div>
+                                <div class="student-name">
+                                    @o.UserName
+                                </div>
+                                <div class="student-email">
+                                    @o.Email
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="empty-box">
+                    Henüz size atanmış öğrenci bulunmuyor.
+                </div>
+            </div>
+        }
+
+    </div>
+
+</div>                                                                                                                                                                                                            

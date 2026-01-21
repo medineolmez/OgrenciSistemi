@@ -1,0 +1,121 @@
+﻿@model IEnumerable<OgrenciSistemi.Models.CalismaSuresi>
+@using OgrenciSistemi.Models
+
+@{
+    ViewData["Title"] = "Geçmiş Çalışmalarım";
+    var dersler = ViewBag.Dersler as List<Ders>;
+}
+
+<style>
+    .gecmis-container {
+        background: #e1e4ea;
+        border-radius: 24px;
+        padding: 28px;
+    }
+
+    .gecmis-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .gecmis-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .gecmis-table {
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(0,0,0,.1);
+    }
+
+        .gecmis-table thead {
+            background: linear-gradient(135deg,#6366f1,#38bdf8);
+            color: #fff;
+        }
+
+        .gecmis-table th {
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .gecmis-table td {
+            vertical-align: middle;
+            font-size: 14px;
+            color: #0f172a;
+        }
+
+    .gecmis-sure {
+        font-weight: 700;
+        color: #0f172a; /* 🔥 dakika siyah */
+    }
+
+    .btn-sil {
+        background: linear-gradient(135deg,#ef4444,#f87171);
+        border: none;
+        color: #fff;
+        border-radius: 10px;
+        padding: 6px 14px;
+        font-size: 13px;
+        transition: all .2s ease;
+    }
+
+        .btn-sil:hover {
+            transform: scale(1.05);
+            opacity: .9;
+        }
+</style>
+
+<div class="container-fluid gecmis-container">
+
+    <!-- BAŞLIK -->
+    <div class="mb-4">
+        <h2 class="gecmis-title">Geçmiş Çalışmalarım</h2>
+        <p class="gecmis-subtitle">
+            Tamamladığın tüm çalışma kayıtlarını burada görüntüleyebilirsin
+        </p>
+    </div>
+
+    <!-- TABLO -->
+    <div class="table-responsive">
+        <table class="table gecmis-table">
+            <thead>
+                <tr>
+                    <th>Ders</th>
+                    <th>Başlangıç</th>
+                    <th>Bitiş</th>
+                    <th>Süre</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    var dersAdi = dersler?.FirstOrDefault(d => d.Id == s.DersId)?.DersAdi;
+
+                    <tr>
+                        <td>@dersAdi</td>
+                        <td>@s.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@s.Bitis.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <span class="gecmis-sure">@s.Dakika dk</span>
+                        </td>
+                        <td>
+                            <form method="post"
+                                  asp-action="Sil"
+                                  onsubmit="return confirm('Bu kaydı silmek istediğine emin misin?');">
+                                <input type="hidden" name="id" value="@s.Id" />
+                                <button type="submit" class="btn-sil">
+                                    <i class="fas fa-trash mr-1"></i> Sil
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

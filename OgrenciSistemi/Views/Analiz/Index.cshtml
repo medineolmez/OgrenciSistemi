@@ -1,0 +1,150 @@
+﻿@model string
+
+@{
+    ViewData["Title"] = "Öğrenci Analizi";
+}
+
+<style>
+    .analysis-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+        animation: fadeIn .4s ease;
+    }
+
+    .analysis-header {
+        margin-bottom: 28px;
+    }
+
+    .analysis-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .analysis-subtitle {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .analysis-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.1);
+        transition: all .25s ease;
+        position: relative;
+        height: 100%;
+    }
+
+        .analysis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.15);
+        }
+
+    .analysis-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg,#6366f1,#818cf8);
+        color: #fff;
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    .analysis-card-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 10px;
+    }
+
+    .analysis-card-text {
+        font-size: 14px;
+        color: #475569;
+        white-space: pre-line;
+        line-height: 1.6;
+    }
+
+    .analysis-empty {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 30px;
+        text-align: center;
+        color: #64748b;
+        box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container-fluid analysis-container">
+
+    <!-- BAŞLIK -->
+    <div class="analysis-header">
+        <h2 class="analysis-title">📊 Öğrenci Analizi</h2>
+        <p class="analysis-subtitle">
+            Öğrencinin çalışma alışkanlıkları ve performansına dair özet değerlendirme
+        </p>
+    </div>
+
+    @{
+        string analiz = Model ?? "";
+
+        var bolumler = analiz
+        .Split("**", StringSplitOptions.RemoveEmptyEntries)
+        .Where(b => b.Trim().Length > 3)
+        .Select(b => b.Trim())
+        .Where(b => b.Contains("\n"))
+        .ToList();
+    }
+
+    @if (!bolumler.Any())
+    {
+        <div class="analysis-empty">
+            Analiz verisi bulunamadı.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var b in bolumler)
+            {
+                var satirlar = b.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+                var title = satirlar.First().Trim();
+                var content = string.Join("\n", satirlar.Skip(1)).Trim();
+
+                <div class="col-md-6 mb-4">
+                    <div class="analysis-card">
+
+                        <div class="analysis-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+
+                        <div class="analysis-card-title">
+                            @title
+                        </div>
+
+                        <div class="analysis-card-text">
+                            @content
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>

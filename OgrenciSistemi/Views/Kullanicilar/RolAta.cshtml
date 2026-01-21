@@ -1,0 +1,115 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityRole>
+
+@{
+    ViewData["Title"] = "Rol Atama";
+    var kullanici = ViewBag.Kullanici as Microsoft.AspNetCore.Identity.IdentityUser;
+}
+
+<style>
+    .admin-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 32px;
+    }
+
+    .admin-card {
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 36px;
+        max-width: 700px;
+        margin: auto;
+        box-shadow: 0 18px 45px rgba(0,0,0,.12);
+    }
+
+    .admin-title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+
+    .admin-subtitle {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    .user-badge {
+        display: inline-block;
+        background: rgba(79,70,229,.12);
+        color: #4f46e5;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 8px;
+    }
+
+    .form-select {
+        border-radius: 14px;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg,#4f46e5,#6366f1);
+        color: #fff;
+        border: none;
+        border-radius: 16px;
+        padding: 12px 26px;
+        font-weight: 600;
+        box-shadow: 0 10px 25px rgba(79,70,229,.35);
+        transition: .2s;
+    }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(79,70,229,.45);
+            color: #fff;
+        }
+</style>
+
+<div class="container-fluid admin-container">
+
+    <div class="admin-card">
+
+        <!-- BAŞLIK -->
+        <div class="text-center mb-4">
+            <h2 class="admin-title">🔐 Rol Atama</h2>
+            <p class="admin-subtitle">
+                Seçilen kullanıcı için sistem rolü atayın
+            </p>
+
+            <div class="user-badge">
+                @kullanici.Email
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <form method="post">
+            <input type="hidden" name="kullaniciId" value="@kullanici.Id" />
+
+            <div class="mb-4">
+                <label class="form-label">Rol Seç</label>
+                <select name="rol" class="form-select form-select-lg">
+                    @foreach (var role in Model)
+                    {
+                        <option value="@role.Name">@role.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-save btn-lg">
+                    Rolü Kaydet
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>

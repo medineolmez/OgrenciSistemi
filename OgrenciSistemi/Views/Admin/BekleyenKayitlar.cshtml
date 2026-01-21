@@ -1,0 +1,171 @@
+﻿@model List<OgrenciSistemi.Models.PendingUser>
+
+@{
+    ViewData["Title"] = "Bekleyen Kayıtlar";
+}
+
+<style>
+    .pending-container {
+        background: #e1e4ea;
+        border-radius: 26px;
+        padding: 28px;
+    }
+
+    .pending-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .pending-subtitle {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .pending-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.08);
+        transition: all .25s ease;
+        height: 100%;
+    }
+
+        .pending-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.12);
+        }
+
+    .pending-name {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 17px;
+    }
+
+    .pending-email {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .badge-role {
+        background: rgba(79,70,229,.12);
+        color: #4f46e5;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    .pending-date {
+        font-size: 13px;
+        color: #64748b;
+        margin-top: 8px;
+    }
+
+    .pending-actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-approve {
+        background: linear-gradient(135deg,#16a34a,#4ade80);
+        color: #fff;
+        border-radius: 12px;
+        padding: 8px 18px;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 6px 16px rgba(22,163,74,.35);
+    }
+
+        .btn-approve:hover {
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+    .btn-reject {
+        background: linear-gradient(135deg,#ef4444,#f87171);
+        color: #fff;
+        border-radius: 12px;
+        padding: 8px 18px;
+        font-weight: 600;
+        border: none;
+        box-shadow: 0 6px 16px rgba(239,68,68,.35);
+    }
+
+        .btn-reject:hover {
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+    .empty-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+</style>
+
+<div class="container-fluid pending-container">
+
+    <!-- BAŞLIK -->
+    <div class="mb-4">
+        <h2 class="pending-title">Bekleyen Kayıtlar</h2>
+        <p class="pending-subtitle">
+            Sisteme kayıt olmak isteyen kullanıcıları buradan onaylayabilirsin
+        </p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-card">
+            <h5 class="mb-2">Bekleyen kayıt yok 🎉</h5>
+            <p class="text-muted mb-0">
+                Şu anda onay bekleyen kullanıcı bulunmuyor.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="pending-card">
+
+                        <div class="pending-name">
+                            @item.Ad @item.Soyad
+                        </div>
+
+                        <div class="pending-email">
+                            @item.Email
+                        </div>
+
+                        <div class="badge-role">
+                            @item.Role
+                        </div>
+
+                        <div class="pending-date">
+                            Başvuru Tarihi:
+                            @item.BasvuruTarihi.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+
+                        <div class="pending-actions">
+                            <a href="/Admin/Onayla/@item.Id" class="btn btn-approve">
+                                Onayla
+                            </a>
+
+                            <a href="/Admin/Reddet/@item.Id" class="btn btn-reject">
+                                Reddet
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>
